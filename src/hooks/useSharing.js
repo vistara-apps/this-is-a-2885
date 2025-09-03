@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { uploadTrack, getTrack } from '../api/audius';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from './useAuth';
 
 /**
  * Custom hook for sharing and distributing remixes
@@ -130,4 +130,3 @@ export function useSharing() {
     copyShareableLink
   };
 }
-
