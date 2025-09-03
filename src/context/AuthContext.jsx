@@ -1,8 +1,17 @@
-import React, { createContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useState, useEffect, useCallback, useContext } from 'react';
 import { useSupabase } from '../hooks/useSupabase';
 
 // Create context
 const AuthContext = createContext();
+
+// Custom hook to use the auth context
+export function useAuth() {
+  const context = useContext(AuthContext);
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -232,4 +241,3 @@ export function AuthProvider({ children }) {
 }
 
 export default AuthContext;
-
